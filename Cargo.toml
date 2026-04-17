@@ -1,0 +1,18 @@
+[package]
+name = "localshare"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+gstreamer = "0.23"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.9", default-features = false, features = ["tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt", "macros"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
